@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+.DS_Store
+
+# your own lab data never goes to GitHub: keep it in data/ or results/
+data/
+results/
