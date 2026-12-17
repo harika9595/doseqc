@@ -10,3 +10,7 @@ dist/
 # your own lab data never goes to GitHub: keep it in data/ or results/
 data/
 results/
+
+# pictures and tables written while trying the tool
+/*.png
+/wells.csv
