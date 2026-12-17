@@ -8,7 +8,7 @@ from .fit import Fit
 from .normalise import Result
 
 
-def plot_curve(result: Result, fit: Optional[Fit], path: str, unit: str = "", title: str = "") -> None:
+def plot_curve(result: Result, fit: Optional[Fit], path, unit: str = "", title: str = "") -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -50,5 +50,5 @@ def plot_curve(result: Result, fit: Optional[Fit], path: str, unit: str = "", ti
         axis.spines[side].set_visible(False)
     axis.legend(frameon=False, fontsize=8, loc="upper right")
     figure.tight_layout()
-    figure.savefig(path)
+    figure.savefig(path, format="png")   # path may be a file name or an open binary file
     plt.close(figure)

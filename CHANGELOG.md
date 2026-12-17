@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.3
+
+- `doseqc fit --report report.html` writes the whole analysis as one page
+  that opens in a browser: the IC50, the curve, every warning, every well, a
+  sentence for the methods section and what is needed to repeat the analysis.
+  The picture is stored inside the file.
+
 ## 0.0.2
 
 - `doseqc fit`: fits a four-parameter logistic curve to the treated wells and

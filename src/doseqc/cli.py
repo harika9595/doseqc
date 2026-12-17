@@ -44,6 +44,8 @@ def _build_parser() -> argparse.ArgumentParser:
     fit.add_argument("--fix-bottom", type=float, metavar="PERCENT",
                      help="hold the bottom of the curve at this value (usually 0)")
     fit.add_argument("--plot", metavar="FILE.png", help="save a picture of the curve")
+    fit.add_argument("--report", metavar="FILE.html",
+                     help="save the whole analysis as one page that opens in a browser")
     fit.add_argument("-o", "--output", help="write the value of every well to this CSV file")
 
     demo = commands.add_parser("example", help="write a made-up plate and layout to try")
@@ -111,7 +113,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"wrote {path}")
         print("These are made-up numbers. Try:\n"
               f"  doseqc fit {Path(args.folder) / 'example_plate.csv'} "
-              f"{Path(args.folder) / 'example_layout.csv'} --unit uM --plot curve.png")
+              f"{Path(args.folder) / 'example_layout.csv'} --unit uM --report report.html")
         return 0
 
     fit = None
@@ -148,6 +150,12 @@ def main(argv: Optional[List[str]] = None) -> int:
 
         plot_curve(result, fit, args.plot, args.unit, Path(args.plate).name)
         print(f"\nWrote {args.plot}")
+    if args.command == "fit" and args.report:
+        from .report import write_report
+
+        write_report(args.report, result, fit, Path(args.plate).name,
+                     Path(args.layout).name, args.unit, fit_problem)
+        print(f"\nWrote {args.report}")
     print("\nMTT measures metabolic reducing activity, which is why the column says "
           "activity, not viability.")
     if args.output:

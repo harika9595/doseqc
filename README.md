@@ -32,8 +32,13 @@ pip install -e ".[dev]"
 
 ```
 doseqc example
-doseqc fit example_plate.csv example_layout.csv --unit uM --plot curve.png
+doseqc fit example_plate.csv example_layout.csv --unit uM --report report.html
 ```
+
+Open `report.html` in a browser. It is one file holding the result, the
+curve, every warning, every well, a sentence for your methods section and
+what is needed to repeat the analysis. `--plot curve.png` saves the picture
+alone.
 
 `doseqc normalise` does the first half only: percent activity per well and
 per concentration, without a curve.
@@ -130,7 +135,7 @@ The limits are working conventions, not standards. They will become settings.
 - One plate per run; no averaging across experiments.
 - The interval is asymptotic, not profile-likelihood.
 - Edge effects and outliers are not checked.
-- No report file yet: results are printed, and the plot is saved on request.
+- The report covers one compound on one plate.
 
 ## Your data stays with you
 

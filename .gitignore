@@ -14,3 +14,4 @@ results/
 # pictures and tables written while trying the tool
 /*.png
 /wells.csv
+/*.html
